@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smartsteps-nine.vercel.app/sitemap.xml
+Sitemap: https://smartsteps-kids.vercel.app/sitemap.xml
