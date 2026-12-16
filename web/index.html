@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SmartSteps – Học kỹ năng an toàn miễn phí.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="smartsteps">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>SmartSteps</title>
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    #boot {
+      position:fixed; inset:0; z-index:10; overflow:hidden;
+      background:linear-gradient(#192965,#386bc4 36%,#65ccef 68%,#ffe8ac);
+      display:grid; place-items:center;
+    }
+    #boot svg { position:absolute; overflow:visible; pointer-events:none }
+    #boot .sky { width:100%; height:100% }
+    #boot .world { width:min(100vw,62.5vh); height:auto; aspect-ratio:5/8 }
+    #boot .shine { transform-box:fill-box; transform-origin:center; animation:twinkle 1.5s ease-in-out infinite alternate }
+    #boot .drift { animation:drift 7s ease-in-out infinite alternate }
+    #boot .wave { animation:wave .44s ease-in-out infinite alternate; transform-origin:13px -24px }
+    #boot .tail { animation:wag .6s ease-in-out infinite alternate; transform-origin:12px -10px }
+    #boot .bounce { animation:bob .8s ease-in-out infinite alternate }
+    #boot .trail { animation:trail 1s linear infinite }
+    #boot .eyes { transform-origin:0 -47px; animation:blink 3s linear infinite }
+    #boot .flag { transform-origin:0 0; animation:wave .96s ease-in-out infinite alternate }
+    @keyframes twinkle { to { opacity:.45; transform:scale(.71) } }
+    @keyframes drift { from { transform:translateX(-14px) } to { transform:translateX(14px) } }
+    @keyframes wave { from { transform:rotate(-9deg) } to { transform:rotate(12deg) } }
+    @keyframes wag { to { transform:rotate(-28deg) } }
+    @keyframes blink { 0%,42%,48%,100% { transform:scaleY(1) } 45% { transform:scaleY(.06) } }
+    @keyframes bob { to { transform:translateY(-5px) } }
+    @keyframes trail { to { stroke-dashoffset:-15 } }
+    @media (prefers-reduced-motion:reduce) {
+      #boot * { animation:none !important }
+    }
+  </style>
+</head>
+<body>
+  <div id="boot" role="status" aria-label="Đang mở SmartSteps">
+    <svg class="sky" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="mist" x2="0" y2="1">
+          <stop stop-color="#fffaf1"/><stop offset="1" stop-color="#a8e5ff"/>
+        </linearGradient>
+        <path id="clouds" d="M-40 640V422Q22 412 32 479Q76 459 90 510Q144 487 165 546Q220 524 241 545Q249 502 287 510Q298 454 340 465Q364 403 440 422V640Z"/>
+      </defs>
+      <use href="#clouds" fill="#e7fffc" opacity=".42" y="-51"/>
+      <use href="#clouds" fill="url(#mist)" opacity=".85"/>
+      <use href="#clouds" fill="url(#mist)" y="63"/>
+    </svg>
+    <svg class="world" viewBox="0 0 400 640" aria-hidden="true">
+      <defs>
+        <linearGradient id="rock" x2="0" y2="1">
+          <stop stop-color="#d78352"/><stop offset="1" stop-color="#693968"/>
+        </linearGradient>
+        <linearGradient id="grass" x2="0" y2="1">
+          <stop stop-color="#fff78a"/><stop offset="1" stop-color="#85da41"/>
+        </linearGradient>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff796"/><stop offset=".72" stop-color="#ffd334"/><stop offset="1" stop-color="#ffab21"/>
+        </linearGradient>
+        <radialGradient id="glow"><stop stop-color="#fff7a0"/><stop offset="1" stop-color="#ffdf5b" stop-opacity="0"/></radialGradient>
+        <path id="spark" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9" fill="#fffde3"/>
+        <path id="cloud" fill="url(#mist)" d="M-64 0Q-64 -19 -44 -18Q-35 -45 -9 -34Q23 -65 39 -22Q68 -24 70 0Q-1 12 -64 0"/>
+        <g id="isle">
+          <path fill="url(#rock)" d="M-62 0L-47 36L-33 39L-20 57L-4 55L8 68L23 47L38 43L59 5Z"/>
+          <path fill="#ffb36b" opacity=".56" d="M-60 3L-46 32L-35 34L-43 7M-31 16L-19 52L-11 48L-16 10"/>
+          <path fill="#612f62" opacity=".5" d="M14 20L7 65L23 45L30 10M36 12L35 40L45 27L53 3"/>
+          <path fill="#167f64" d="M-66 0Q-65 18 -49 14Q-38 28 -31 15Q-15 35 -1 22Q17 31 23 16Q28 22 31 34Q39 39 39 12Q61 17 66 0Z"/>
+          <ellipse cy="-1" rx="67" ry="18" fill="#46bd59"/>
+          <ellipse cy="-6" rx="66" ry="15" fill="url(#grass)"/>
+          <ellipse cy="-5" rx="41" ry="9" fill="#ffe395"/>
+          <path d="M-52 0Q-64 -20 -49 -8Q-47 -31 -42 -11Q-25 -22 -39 0M48 4Q37 -12 50 -6Q54 -23 55 -8Q70 -16 57 2" fill="#30ae57"/>
+          <g fill="#fffde8"><circle cx="-45" cy="-6" r="3"/><circle cx="45" cy="0" r="3"/><circle cx="56" cy="-5" r="2"/></g>
+          <path d="M-6 75L2 79L-2 86Z M-46 45L-39 48L-42 55Z" fill="#a15d65"/>
+        </g>
+        <g id="star">
+          <circle r="36" fill="url(#glow)" opacity=".65"/>
+          <path d="M0 -18L6 -7L19 -5L10 5L12 18L0 12L-12 18L-10 5L-19 -5L-6 -7Z" fill="url(#gold)" stroke="#fff9c9" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-4 -4L0 -12" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="mushroom">
+          <rect x="-4" y="-14" width="8" height="14" rx="4" fill="#fff6c4"/>
+          <path d="M-13 -10Q-11 -23 0 -24Q11 -23 13 -10Q0 -6 -13 -10" fill="#ff6355"/>
+          <circle cx="-5" cy="-16" r="3" fill="white"/><circle cx="5" cy="-18" r="2" fill="white"/>
+        </g>
+        <g id="tower">
+          <rect x="-12" y="-40" width="24" height="40" rx="3" fill="#ffefbb"/>
+          <path fill="#ffc179" d="M4 -40H12V0H4Z"/>
+          <path fill="#ff5972" d="M-17 -38L0 -68L17 -38Z"/>
+          <path stroke="#b3406d" stroke-width="4" d="M-16 -38H16"/>
+          <rect x="-4" y="-31" width="8" height="15" rx="4" fill="#465495"/>
+          <circle cy="-68" r="3" fill="#ffdd40"/>
+        </g>
+      </defs>
+      <g fill="white" opacity=".8">
+        <circle cx="32" cy="98" r="2"/><circle cx="314" cy="45" r="2"/><circle cx="151" cy="27" r="2"/>
+        <circle cx="218" cy="125" r="2"/><circle cx="372" cy="152" r="2"/><circle cx="79" cy="185" r="2"/>
+        <circle cx="114" cy="133" r="2"/><circle cx="369" cy="308" r="2"/>
+      </g>
+      <g class="shine"><use href="#spark" x="54" y="48"/><use href="#spark" x="340" y="118"/><use href="#spark" x="146" y="145"/></g>
+      <use href="#spark" x="45" y="251"/><use href="#spark" x="348" y="363"/>
+      <g class="drift" opacity=".68">
+        <use href="#cloud" x="6" y="169"/><use href="#cloud" x="409" y="335"/>
+        <use href="#cloud" x="-130" y="351"/><use href="#cloud" x="546" y="202"/>
+      </g>
+      <g text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="52" font-weight="900" letter-spacing="-2" stroke-linejoin="round" paint-order="stroke" stroke="#112756">
+        <text x="200" y="99" stroke-width="11" fill="#112756">SmartSteps</text>
+        <text x="200" y="94" stroke-width="9" fill="url(#gold)">SmartSteps</text>
+      </g>
+      <use href="#spark" x="351" y="62"/><use href="#spark" x="86" y="122"/>
+      <path class="trail" d="M84 512Q174 356 264 421Q190 258 117 314Q190 191 262 225" fill="none" stroke="#fffde4" stroke-width="5" stroke-dasharray="4 11" stroke-linecap="round"/>
+      <g transform="translate(289 230)">
+        <use href="#tower" transform="translate(7 -12) scale(1.23)"/>
+        <use href="#tower" transform="translate(-17 -10) scale(.86)"/>
+        <use href="#tower" transform="translate(30 -10) scale(.86)"/>
+        <path d="M-6 -12V-29A12 12 0 0 1 18 -29V-12" fill="#784579"/>
+        <path d="M43 -6V-83" stroke="#fffada" stroke-width="5"/>
+        <path class="flag" style="transform-origin:43px -73px" d="M43 -82Q58 -89 88 -74L76 -66L85 -56Q55 -67 43 -58Z" fill="#ff495d"/>
+        <circle cx="43" cy="-84" r="5" fill="#ffdc51"/>
+        <use href="#isle" transform="scale(1.19 .78)"/>
+      </g>
+      <use href="#isle" transform="translate(117 319) scale(.9 .84)"/>
+      <use href="#mushroom" transform="translate(76 313)"/>
+      <use href="#mushroom" transform="translate(60 317) scale(.62)"/>
+      <use href="#isle" transform="translate(264 427)"/>
+      <use href="#mushroom" transform="translate(309 420) scale(1.12)"/>
+      <use href="#mushroom" transform="translate(324 426) scale(.69)"/>
+      <use href="#isle" transform="translate(84 518) scale(1.07 .84)"/>
+      <g id="rewards">
+        <g transform="translate(174 377)"><g class="shine"><use href="#star"/></g></g>
+        <g transform="translate(190 274)"><g class="shine"><use href="#star"/></g></g>
+        <g transform="translate(190 193)"><g class="shine"><use href="#star"/></g></g>
+      </g>      <g id="shadows" fill="#a56032" opacity=".32">
+        <ellipse cx="84" cy="512" rx="26" ry="5"/>
+        <ellipse cx="264" cy="421" rx="26" ry="5" opacity="0"/>
+        <ellipse cx="117" cy="314" rx="26" ry="5" opacity="0"/>
+        <ellipse cx="262" cy="225" rx="26" ry="5" opacity="0"/>
+      </g>
+      <g id="traveller" transform="translate(84 512)">
+        <g class="bounce" stroke="#412335" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="#ffbf61">
+          <path class="tail" d="M9 -13Q27 -9 30 -20C35 -32 44 -19 36 -10Q28 -1 10 -5Z" fill="#dd8137"/>
+          <g id="feet">
+            <rect x="-14" y="-15" width="12" height="15" rx="4"/>
+            <rect x="3" y="-15" width="12" height="15" rx="4"/>
+          </g>
+          <path d="M-13 -29Q-22 -4 -6 -5H9Q21 -5 14 -31Z"/>
+          <ellipse cy="-18" rx="9" ry="10" fill="#fffdf0" stroke="none"/>
+          <path d="M-12 -29Q-27 -21 -21 -15Q-15 -12 -11 -23"/>
+          <path class="wave" d="M11 -22Q24 -11 28 -31Q25 -41 20 -31L13 -29"/>
+          <g id="head">
+            <path d="M-36 -49Q-31 -80 -20 -82Q-13 -84 -4 -72Q3 -73 7 -71Q24 -94 32 -64L37 -47Q42 -26 6 -25Q-40 -23 -36 -49Z"/>
+            <path d="M-35 -48Q-29 -79 -20 -81Q-15 -83 -5 -71Q2 -52 -17 -46Q-28 -43 -35 -48M37 -48Q28 -52 28 -41Q29 -35 35 -36Q38 -40 37 -48" fill="#d17a33" stroke="none"/>
+            <path d="M-25 -65Q-21 -79 -12 -69Q-20 -68 -25 -65M14 -68Q22 -80 26 -61Z" fill="#fffdf0"/>
+            <g stroke-width="1.7" fill="none">
+              <path d="M-31 -46L-41 -49M-32 -41L-43 -40M-30 -36L-39 -32M34 -46L41 -49M35 -41H43M32 -35L39 -32"/>
+              <path d="M-8 -54L-6 -55M16 -55L18 -54"/>
+            </g>
+            <ellipse cx="-19" cy="-40" rx="6" ry="6" fill="#ffcd87" stroke-width="1.2"/>
+            <g class="eyes" fill="#2a1926" stroke="none">
+              <ellipse cx="-7" cy="-47" rx="2.5" ry="3.7"/><ellipse cx="17" cy="-47" rx="2.5" ry="3.7"/>
+            </g>
+            <path d="M3 -43H7L5 -41Z" fill="#412335"/>
+            <g id="miu-bow" display="none" transform="translate(4 -24)">
+              <path d="M0 0Q-15 -13 -11 1Q-15 13 0 2Q15 13 11 1Q15 -13 0 0" fill="#f74977"/>
+              <circle cy="1" r="3" fill="#ffda52"/>
+            </g>
+            <g id="miu-cap" display="none">
+              <path d="M-20 -68Q-19 -98 15 -88Q21 -85 21 -68Z" fill="#5485ff"/>
+              <path d="M-20 -68H28Q32 -60 -20 -68" fill="#71dfec"/>
+            </g>
+            <g id="miu-crown" display="none">
+              <path d="M-14 -71L-18 -90L-8 -82L0 -94L8 -82L18 -90L14 -71Z" fill="#ffcc28"/>
+              <circle cy="-78" r="3" fill="#fc5573" stroke="none"/>
+            </g>
+            <path d="M2 -39Q5 -31 8 -39M-1 -40Q2 -37 5 -41Q8 -37 11 -40" fill="#fff5e2" stroke-width="1.5"/>
+          </g>
+        </g>
+      </g>
+      <g id="celebrate" transform="translate(262 182)"></g>
+      <g id="badges" fill="#8bb3d1" stroke="#fff" stroke-width="2">
+        <circle cx="171" cy="604" r="7"/><circle cx="200" cy="604" r="7"/><circle cx="229" cy="604" r="7"/>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const boot = document.getElementById('boot');
+      window.addEventListener('flutter-first-frame', () => boot.remove(), {once:true});
+      // Flutter has not mounted yet. Use the same saved wardrobe for the SVG.
+      try {
+        const profile = JSON.parse(localStorage.getItem('child_profile'));
+        const item = profile?.equipped;
+        if (['bow','cap','crown'].includes(item) &&
+            Array.isArray(profile.accessories) && profile.accessories.includes(item)) {
+          boot.querySelector('#miu-' + item).removeAttribute('display');
+        }
+      } catch (_) { /* Local storage can be unavailable in private browsing. */ }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !boot.animate) return;
+
+      const cat = boot.querySelector('#traveller');
+      const stars = boot.querySelectorAll('#rewards > g > g');
+      const dots = boot.querySelectorAll('#badges circle');
+      const stops = [[84,512], [264,421], [117,314], [262,225]];
+      const shadows = boot.querySelectorAll('#shadows ellipse');
+      const journey = [];
+      const hop = 820;
+      for (let i=0; i<3; i++) {
+        const [x,y] = stops[i], [nextX,nextY] = stops[i+1];
+        const direction = Math.sign(nextX-x);
+        const start = i*hop;
+        const pose = (t,px,py,tilt,scale=1) => journey.push({
+          offset:(i+t)/3,
+          transform:`translate(${px}px,${py}px) rotate(${tilt}deg) scaleY(${scale})`
+        });
+        pose(0,x,y,0);
+        pose(.14,x,y,4*direction,.89);
+        // A parabolic arc keeps the landings quick and the apex gentle.
+        for (let k=1; k<=18; k++) {
+          const u=k/18;
+          pose(.14+.7*u, x+(nextX-x)*u, y+(nextY-y)*u-(i===2 ? 156 : 220)*u*(1-u),
+            9*direction*Math.sin(Math.PI*u));
+        }
+        pose(.9,nextX,nextY,0,.88);
+        pose(1,nextX,nextY,0);
+        shadows[i].animate([{opacity:1},{opacity:0}],
+          {delay:start+hop*.14,duration:120,fill:'forwards'});
+        shadows[i+1].animate([{opacity:0},{opacity:1}],
+          {delay:start+hop*.68,duration:130,fill:'forwards'});
+        stars[i].style.animation='none';
+        stars[i].animate([{transform:'scale(1)'},{transform:'scale(1.55)',opacity:1},
+          {transform:'translateY(-26px) scale(.3)',opacity:0}],
+          {delay:start+hop*.43,duration:340,fill:'forwards'});
+        dots[i].animate([{fill:'#8bb3d1'},{fill:'#ffad17'}],
+          {delay:start+hop*.83,duration:110,fill:'forwards'});
+      }
+      cat.animate(journey,{duration:hop*3,fill:'forwards'});
+      const finish = boot.querySelector('#celebrate');
+      for (let i=0; i<12; i++) {
+        const spark = document.createElementNS('http://www.w3.org/2000/svg','use');
+        spark.setAttribute('href','#spark');
+        spark.style.opacity=0;
+        finish.appendChild(spark);
+        const angle = i*Math.PI/6;
+        const at = (r,scale) => `translate(${Math.cos(angle)*r}px,${Math.sin(angle)*r*.77}px) scale(${scale})`;
+        spark.animate([{transform:at(32,.1),opacity:0},
+          {transform:at(62,1),opacity:1,offset:.2},
+          {transform:at(92,0),opacity:0,offset:.58},
+          {opacity:0}], {delay:hop*2.84+(i%3)*55,duration:1650,iterations:Infinity});
+      }
+      const feet = boot.querySelectorAll('#feet rect');
+      feet.forEach((foot,i) => foot.animate([
+        {transform:'none'}, {offset:.5,transform:`translate(${i?4:-4}px,-3px)`},
+        {offset:.84,transform:'none'}, {transform:'none'}
+      ], {duration:hop,iterations:3}));
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

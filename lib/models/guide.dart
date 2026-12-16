@@ -1,0 +1,57 @@
+import 'mission.dart';
+
+enum Guide {
+  pick,
+  sort,
+  robot,
+  heat,
+  stranger1,
+  stranger2,
+  stranger3,
+  market1,
+  market2,
+  market3,
+  pond1,
+  pond2,
+  pond3,
+  hold,
+  waitRed,
+  left,
+  right,
+  leftAgain,
+  walk,
+  memory,
+  retry,
+  done,
+  pair,
+  great,
+  allPairs,
+  reward,
+  hello,
+  askName,
+  age,
+  avatar,
+  goals,
+  home,
+  progress,
+  practice,
+  profile,
+  island,
+  unlock,
+  finish,
+  lesson,
+  hint;
+
+  String get path => 'voices/miu/${this == Guide.askName ? 'name' : name}.m4a';
+
+  static Guide? step(Mission game, int count) => switch (game) {
+    Mission.tidy => pick,
+    Mission.robot => robot,
+    Mission.heat => heat,
+    Mission.crossing => const [hold, waitRed, right, leftAgain, walk][count],
+    Mission.stranger => const [stranger1, stranger2, stranger3][count],
+    Mission.market => const [market1, market2, market3][count],
+    Mission.pond => const [pond1, pond2, pond3][count],
+    _ => null,
+  };
+}
