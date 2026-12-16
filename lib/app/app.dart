@@ -126,7 +126,7 @@ class _SmartStepsAppState extends State<SmartStepsApp> {
     final app = MaterialApp(
       navigatorObservers: [if (widget.enableAudio) _audioController.miu],
       debugShowCheckedModeBanner: false,
-      title: 'SmartSteps',
+      title: 'SmartSteps – Trò chơi học kỹ năng an toàn cho bé',
       theme: DuoTheme.light,
       home: _welcomeScreen(),
       builder: (context, child) => ListenableBuilder(

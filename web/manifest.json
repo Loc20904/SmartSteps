@@ -1,12 +1,13 @@
 {
-    "name": "smartsteps",
-    "short_name": "smartsteps",
+    "name": "SmartSteps – Kỹ năng an toàn cho bé",
+    "short_name": "SmartSteps",
+    "lang": "vi",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#192965",
+    "theme_color": "#163560",
+    "description": "Cùng mèo Miu học cách qua đường, tránh xa ổ điện và ứng xử với người lạ qua video tình huống và trò chơi tiếng Việt. Miễn phí, không cần tài khoản.",
+    "categories": ["education", "games"],
     "prefer_related_applications": false,
     "icons": [
         {
