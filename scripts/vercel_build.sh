@@ -31,3 +31,4 @@ if [[ -n "${FEEDBACK_URL:-}" ]]; then
 fi
 flutter build web --release --no-web-resources-cdn --base-href "$BASE_HREF" \
   --dart-define=FLUTTER_WEB_AUTO_DETECT=false "${feedback_flags[@]}"
+node scripts/prepare_web.mjs

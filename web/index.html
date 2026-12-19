@@ -17,6 +17,7 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <!-- startup-preloads -->
   <title>SmartSteps – Trò chơi học kỹ năng an toàn cho bé</title>
   <meta name="description" content="Cùng mèo Miu học cách qua đường, tránh xa ổ điện và ứng xử với người lạ qua video tình huống và trò chơi tiếng Việt. Miễn phí, không cần tài khoản.">
   <meta name="theme-color" content="#163560">
@@ -74,6 +75,15 @@
       display:grid; place-items:center;
     }
     #boot svg { position:absolute; overflow:visible; pointer-events:none }
+    #boot .loading {
+      position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); z-index:1;
+      background:#172f65; color:white; border-radius:22px; padding:10px 16px;
+      font:600 15px/1.4 system-ui,sans-serif; text-align:center; max-width:85%;
+    }
+    #boot button {
+      margin:6px; padding:10px 22px; border:2px solid white; border-radius:24px;
+      background:#ffda47; color:#172f65; font:inherit; min-height:44px; cursor:pointer;
+    }
     #boot .sky { width:100%; height:100% }
     #boot .world { width:min(100vw,62.5vh); height:auto; aspect-ratio:5/8 }
     #boot .shine { transform-box:fill-box; transform-origin:center; animation:twinkle 1.5s ease-in-out infinite alternate }
@@ -247,15 +257,65 @@
         </g>
       </g>
       <g id="celebrate" transform="translate(262 182)"></g>
-      <g id="badges" fill="#8bb3d1" stroke="#fff" stroke-width="2">
-        <circle cx="171" cy="604" r="7"/><circle cx="200" cy="604" r="7"/><circle cx="229" cy="604" r="7"/>
-      </g>
     </svg>
+    <div class="loading">
+      <span id="stage" aria-live="polite">Đang mở SmartSteps…</span>
+      <button type="button" id="retry" hidden>Thử lại</button>
+    </div>
   </div>
   <script>
     (() => {
       const boot = document.getElementById('boot');
-      window.addEventListener('flutter-first-frame', () => boot.remove(), {once:true});
+      const stage = document.getElementById('stage');
+      const retry = document.getElementById('retry');
+      const key = 'smartsteps.bootRetry';
+      let failed = false;
+      let restart;
+      const slow = setTimeout(() => {
+        stage.textContent = 'Tải hơi lâu, bạn chờ Miu một chút nhé…';
+        retry.hidden = false;
+      }, 15000);
+      function fail() {
+        if (failed || !boot.isConnected) return;
+        failed = true;
+        clearTimeout(slow);
+        retry.hidden = false;
+        stage.textContent = 'Chưa mở được game. Bạn kiểm tra mạng nhé!';
+        try {
+          if (navigator.onLine && !sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, '1');
+            stage.textContent = 'Miu đang thử kết nối lại…';
+            restart = setTimeout(() => location.reload(), 1800);
+          }
+        } catch (_) { /* Manual retry also works without storage. */ }
+      }
+      const timeout = setTimeout(fail, 60000);
+      retry.onclick = () => location.reload();
+      const scriptError = event => {
+        if (event.target instanceof HTMLScriptElement) fail();
+      };
+      // CanvasKit can reject its streaming compilation before the engine resolves.
+      const loadError = event => {
+        if (/fetch|network|wasm|webassembly|load failed|importing a module/i.test(String(event.reason))) fail();
+      };
+      window.addEventListener('error', scriptError, true);
+      window.addEventListener('unhandledrejection', loadError);
+      window.addEventListener('offline', fail);
+      window.smartStepsBoot = {
+        fail,
+        status(text) { if (!failed) stage.textContent = text; }
+      };
+      window.addEventListener('flutter-first-frame', () => {
+        clearTimeout(slow);
+        clearTimeout(timeout);
+        clearTimeout(restart);
+        window.removeEventListener('error', scriptError, true);
+        window.removeEventListener('unhandledrejection', loadError);
+        window.removeEventListener('offline', fail);
+        try { sessionStorage.removeItem(key); } catch (_) {}
+        boot.remove();
+        performance.mark('smartsteps-ready');
+      }, {once:true});
       // Flutter has not mounted yet. Use the same saved wardrobe for the SVG.
       try {
         const profile = JSON.parse(localStorage.getItem('child_profile'));
@@ -269,7 +329,6 @@
 
       const cat = boot.querySelector('#traveller');
       const stars = boot.querySelectorAll('#rewards > g > g');
-      const dots = boot.querySelectorAll('#badges circle');
       const stops = [[84,512], [264,421], [117,314], [262,225]];
       const shadows = boot.querySelectorAll('#shadows ellipse');
       const journey = [];
@@ -300,8 +359,6 @@
         stars[i].animate([{transform:'scale(1)'},{transform:'scale(1.55)',opacity:1},
           {transform:'translateY(-26px) scale(.3)',opacity:0}],
           {delay:start+hop*.43,duration:340,fill:'forwards'});
-        dots[i].animate([{fill:'#8bb3d1'},{fill:'#ffad17'}],
-          {delay:start+hop*.83,duration:110,fill:'forwards'});
       }
       cat.animate(journey,{duration:hop*3,fill:'forwards'});
       const finish = boot.querySelector('#celebrate');
