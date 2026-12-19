@@ -1,5 +1,30 @@
 # SmartSteps
 
+SmartSteps là ứng dụng Flutter miễn phí giúp trẻ luyện kỹ năng an toàn qua video, câu hỏi và trò chơi. Trẻ có thể học ngay mà không cần tài khoản. Trên web, tiến độ chỉ lưu trong trình duyệt và sẽ mất khi xoá dữ liệu trang.
+
+[Trải nghiệm SmartSteps](https://smartsteps-kids.vercel.app) · [Báo lỗi](https://github.com/Loc20904/SmartSteps/issues/new?template=bug_report.md) · [Đề xuất tính năng](https://github.com/Loc20904/SmartSteps/issues/new?template=feature_request.md)
+
+## Cùng phát triển
+
+Bạn có thể góp ý về bài học, kiểm thử trên điện thoại, sửa tài liệu hoặc gửi mã. Xem [hướng dẫn đóng góp](CONTRIBUTING.md) để tạo fork, chạy kiểm thử và gửi Pull Request (PR).
+
+- **Đề xuất tính năng (FR)** qua Issues để [@Loc20904](https://github.com/Loc20904) xem xét nhu cầu và phạm vi.
+- **Gửi thay đổi** từ nhánh riêng trên fork vào `Loc20904/SmartSteps:main`. Mô tả cách kiểm tra và liên kết issue liên quan.
+- **Review và merge** do @Loc20904 quyết định. Mọi thay đổi vào `main` phải qua PR và các thảo luận review phải được giải quyết trước khi merge.
+
+## Chạy trên máy
+
+Cài Flutter stable có Dart tương thích với `^3.11.4` và Chrome. Để thử ứng dụng với hộp thư chỉ lưu bản nháp trên máy, chạy các lệnh sau.
+
+```sh
+git clone https://github.com/Loc20904/SmartSteps.git
+cd SmartSteps
+flutter pub get
+flutter run -d chrome --dart-define=FEEDBACK_URL=
+```
+
+## Data and feedback
+
 SmartSteps is a free Flutter learning app. All published lessons are available
 without an account. The first visit sets up a local learning profile.
 On the web, profiles and progress stay in browser localStorage.
