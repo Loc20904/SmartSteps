@@ -169,6 +169,20 @@ LessonOpeningNarration? _openingNarrationFor({
         a: 3070,
         b: 3580,
       ),
+    'assets/voices/dare/question.mp3|assets/voices/dare/a.mp3|assets/voices/dare/b.mp3' =>
+      (
+        asset: 'assets/voices/dare/opening-narration.m4a',
+        question: 3350,
+        a: 1770,
+        b: 4970,
+      ),
+    'assets/voices/wallet/question.mp3|assets/voices/wallet/a.mp3|assets/voices/wallet/b.mp3' =>
+      (
+        asset: 'assets/voices/wallet/opening-narration.m4a',
+        question: 3250,
+        a: 4250,
+        b: 3600,
+      ),
     'assets/voices/Crossroad/Question.mp3|assets/voices/Crossroad/wrong.mp3|assets/voices/Crossroad/correct.mp3' =>
       (
         asset: 'assets/voices/Crossroad/opening-narration.m4a',

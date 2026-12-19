@@ -17,7 +17,7 @@ void main() {
   Future<SafetyLesson> lesson(int id) async =>
       lessonFromSituation(await catalog.getSituationDetail(id));
 
-  for (final id in [101, 102, 103, 201, 301, 302, 303]) {
+  for (final id in [101, 102, 103, 201, 202, 203, 301, 302, 303]) {
     test('Lesson $id supports retry, completion and restart', () async {
       final data = await lesson(id);
       final flow = LessonFlow(data);
@@ -64,7 +64,7 @@ void main() {
       expect(model.journey.next?.situationId, 102);
       expect(await model.selectLesson(model.situations[1]), isTrue);
       expect(model.journey.cleared(1), isFalse);
-      model.setCompleted({101, 102, 103, 202, 203});
+      model.setCompleted({101, 102, 103});
       expect(model.journey.done, {101, 102, 103});
       expect(model.journey.next?.situationId, 201);
       expect(model.journey.cleared(1), isTrue);
@@ -74,6 +74,15 @@ void main() {
       }
       expect(await model.selectSuggestion(201, 2), isTrue);
       expect(await model.selectSuggestion(202, 2), isFalse);
+      model.setCompleted({101, 102, 103, 201});
+      expect(model.journey.next?.situationId, 202);
+      expect(model.journey.cleared(2), isFalse);
+      model.setCompleted({101, 102, 103, 201, 202});
+      expect(model.journey.next?.situationId, 203);
+      expect(model.journey.cleared(2), isFalse);
+      model.setCompleted({101, 102, 103, 201, 202, 203});
+      expect(model.journey.cleared(2), isTrue);
+      expect(model.journey.next?.situationId, 301);
       model.setCompleted({303, 101, 999});
       expect(model.journey.done.length, 2);
       expect(await model.selectSuggestion(303, 3), isTrue);
@@ -98,6 +107,8 @@ void main() {
         102,
         103,
         201,
+        202,
+        203,
         301,
         302,
         303,
@@ -143,7 +154,7 @@ void main() {
       final model = HomeViewModel(service);
       addTearDown(model.dispose);
       await model.loadCatalog();
-      model.setCompleted({101, 102, 103, 201, 301, 302});
+      model.setCompleted({101, 102, 103, 201, 202, 203, 301, 302});
       await model.selectIsland(model.islands.last);
       final old = model.selectLesson(model.situations.first);
       expect(await model.selectLesson(model.situations[1]), isTrue);
@@ -167,6 +178,8 @@ void main() {
         302: [3060, 3000, 3177],
         303: [4594, 2253, 1150],
         201: [2660, 3070, 3580],
+        202: [3350, 1770, 4970],
+        203: [3250, 4250, 3600],
         301: [2490, 1630, 1180],
       }.entries) {
         final data = await lesson(entry.key);
