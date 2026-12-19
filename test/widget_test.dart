@@ -120,73 +120,60 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Missing video lessons stay locked and do not block the next island',
-    (tester) async {
-      _setPhoneViewport(tester);
+  testWidgets('Friendship lessons have videos and unlock in sequence', (
+    tester,
+  ) async {
+    _setPhoneViewport(tester);
 
-      await profileStorage.saveProfile(
-        ChildProfile.fromJson({'childName': 'Demo'}),
+    await profileStorage.saveProfile(
+      ChildProfile.fromJson({'childName': 'Demo'}),
+    );
+    for (final id in [101, 102, 103]) {
+      await profileStorage.recordLessonCompletion(
+        situationId: id,
+        islandId: 1,
+        islandName: 'Đảo An Toàn',
+        lessonTitle: 'Intro',
+        skillName: 'Skill',
+        skillDescription: '',
+        practicePrompt: '',
+        riskAlert: '',
       );
-      for (final id in [101, 102, 103]) {
-        await profileStorage.recordLessonCompletion(
-          situationId: id,
-          islandId: 1,
-          islandName: 'Đảo An Toàn',
-          lessonTitle: 'Intro',
-          skillName: 'Skill',
-          skillDescription: '',
-          practicePrompt: '',
-          riskAlert: '',
-        );
-      }
-      Future<void> tap(Finder item) async {
-        await tester.ensureVisible(item);
-        await tester.tap(item);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 650));
-        await tester.pump();
-      }
+    }
+    Future<void> tap(Finder item) async {
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pump();
+    }
 
-      await tester.pumpWidget(SmartStepsApp(profileStorage: profileStorage));
-      await tap(find.byKey(const ValueKey('start-learning')));
-      await tap(find.byKey(const ValueKey('island-2')));
-      expect(find.text('Chưa có video'), findsNWidgets(2));
-      await tap(find.byKey(const ValueKey('situation-202')));
-      expect(find.textContaining('Màn này chưa có video'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 5));
-      await tester.pump(const Duration(seconds: 1));
-      await tap(find.byKey(const ValueKey('learn-tab-button')));
-      expect(
-        tester
-            .widget<IconButton>(find.byKey(const ValueKey('journey-step-203')))
-            .onPressed,
-        isNull,
-      );
-      expect(find.text('3/7 màn đã qua'), findsOneWidget);
-      await tap(find.byKey(const ValueKey('journey-step-203')));
-      expect(find.textContaining('Màn này chưa có video'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 5));
-      await tester.pump(const Duration(seconds: 1));
-      await tap(find.byKey(const ValueKey('home-tab-button')));
-      expect(find.byKey(const ValueKey('situation-201')), findsOneWidget);
-      expect(
-        tester
-            .widget<InkWell>(find.byKey(const ValueKey('situation-201')))
-            .onTap,
-        isNotNull,
-      );
-      expect(
-        tester
-            .widget<InkWell>(find.byKey(const ValueKey('situation-202')))
-            .onTap,
-        isNull,
-      );
-      await tester.pump(const Duration(seconds: 6));
-    },
-  );
+    await tester.pumpWidget(SmartStepsApp(profileStorage: profileStorage));
+    await tap(find.byKey(const ValueKey('start-learning')));
+    await tap(find.byKey(const ValueKey('island-2')));
+    expect(find.text('Chưa có video'), findsNothing);
+    await tap(find.byKey(const ValueKey('learn-tab-button')));
+    expect(
+      tester
+          .widget<IconButton>(find.byKey(const ValueKey('journey-step-203')))
+          .onPressed,
+      isNull,
+    );
+    expect(find.text('3/9 màn đã qua'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('home-tab-button')));
+    expect(find.byKey(const ValueKey('situation-201')), findsOneWidget);
+    expect(
+      tester.widget<InkWell>(find.byKey(const ValueKey('situation-201'))).onTap,
+      isNotNull,
+    );
+    expect(
+      tester.widget<InkWell>(find.byKey(const ValueKey('situation-202'))).onTap,
+      isNull,
+    );
+    await tester.pump(const Duration(seconds: 6));
+  });
 
-  for (final id in [302, 303]) {
+  for (final id in [202, 203, 302, 303]) {
     testWidgets('Portrait lesson $id plays intro and both answers', (
       tester,
     ) async {
@@ -229,16 +216,25 @@ void main() {
         SmartStepsApp(profileStorage: profileStorage, settings: settings),
       );
       await tap(find.byKey(const ValueKey('start-learning')));
-      final island = find.byKey(const ValueKey('island-3'));
+      final island = find.byKey(ValueKey('island-${id ~/ 100}'));
       await Scrollable.ensureVisible(tester.element(island), alignment: 0.5);
       await tester.pump();
       await tap(island);
       final node = find.byKey(ValueKey('situation-$id'));
       await tap(node);
       await tap(node);
-      final items = id == 302
-          ? ['Kệ hàng', 'Mẹ', 'Xe đẩy']
-          : ['Mặt nước', 'Quả bóng', 'Bờ hồ'];
+      final (items, mission) = switch (id) {
+        202 => (
+          ['Nhóm bạn', 'Việc nguy hiểm', 'Người lớn'],
+          'Dũng cảm nói không',
+        ),
+        203 => (
+          ['Đồ bị rơi', 'Người đánh rơi', 'Nhân viên'],
+          'Bưu tá trung thực',
+        ),
+        302 => (['Kệ hàng', 'Mẹ', 'Xe đẩy'], 'Trạm trợ giúp'),
+        _ => (['Mặt nước', 'Quả bóng', 'Bờ hồ'], 'Người hùng nhí'),
+      };
       for (final item in items) {
         await tap(find.bySemanticsLabel(item).first);
       }
@@ -265,10 +261,7 @@ void main() {
         level.gain,
       ]);
       await tap(find.text('Bỏ qua clip'));
-      expect(
-        find.text(id == 302 ? 'Trạm trợ giúp' : 'Người hùng nhí'),
-        findsOneWidget,
-      );
+      expect(find.text(mission), findsOneWidget);
       // Let the fallback narration timers from the previous cards expire.
       await tester.pump(const Duration(seconds: 5));
     });

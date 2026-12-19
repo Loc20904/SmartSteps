@@ -190,11 +190,10 @@ final offlineSituationDetails = <SituationDetail>[
     title: 'Bài 2: Lời thách đố của bạn bè',
     intro:
         'Bé học từ chối áp lực bạn bè và không làm việc nguy hiểm để chứng tỏ bản thân.',
-    scenario:
-        'Bạn bè xúi bé trèo rào sang sân nhà hàng xóm có chó dữ để nhặt bóng.',
-    question: 'Khi bạn ép con làm một việc nguy hiểm, con nên làm gì?',
-    optionA: 'Trèo rào sang lấy bóng để chứng tỏ mình không nhát gan.',
-    optionB: 'Kiên quyết từ chối và đi tìm người lớn nhờ lấy giúp.',
+    scenario: 'Bạn bè xúi bé trèo rào sang sân nhà hàng xóm để nhặt bóng.',
+    question: 'Nếu là Bo, bạn sẽ nói gì với các bạn?',
+    optionA: 'Tớ trèo được mà!',
+    optionB: 'Không, tớ không trèo đâu! Nguy hiểm lắm, để tớ nhờ chú chủ nhà.',
     wrongStory:
         'Cố chứng tỏ bản thân bằng cách làm việc nguy hiểm không phải là dũng cảm.',
     correctStory:
@@ -210,6 +209,14 @@ final offlineSituationDetails = <SituationDetail>[
         'Nếu bị bạn bè rủ rê hoặc thách thức chơi một trò nguy hiểm, con có làm theo không?',
     riskAlert:
         'Ở độ tuổi này, bé rất sợ bị bạn bè chê cười hoặc tẩy chay, nên dễ nhắm mắt làm liều.',
+    introMedia: 'assets/videos/dare-intro.mp4',
+    wrongMedia: 'assets/videos/dare-wrong.mp4',
+    correctMedia: 'assets/videos/dare-correct.mp4',
+    questionVoice: 'assets/voices/dare/question.mp3',
+    optionAVoice: 'assets/voices/dare/a.mp3',
+    optionBVoice: 'assets/voices/dare/b.mp3',
+    optionAImage: 'assets/images/flashCard/dare/a.webp',
+    optionBImage: 'assets/images/flashCard/dare/b.webp',
   ),
   _lesson(
     situationId: 203,
@@ -222,9 +229,9 @@ final offlineSituationDetails = <SituationDetail>[
         'Bé học kiểm soát cám dỗ và trung thực trả lại đồ không phải của mình.',
     scenario:
         'Bé thấy một người đi trước làm rơi chiếc ví có nhiều tiền trong khu vui chơi.',
-    question: 'Nhặt được đồ không phải của mình, con nên làm gì?',
-    optionA: 'Lén nhặt chiếc ví giấu vào túi quần để mang về.',
-    optionB: 'Nhặt lên và gọi người đánh rơi để trả lại.',
+    question: 'Nếu là Bo, bạn sẽ làm gì?',
+    optionA: 'Chắc chẳng ai thấy đâu. Mình cất đi vậy!',
+    optionB: 'Cô ơi! Cô áo xanh ơi! Cô làm rơi ví này!',
     wrongStory:
         'Lấy đồ của người khác sẽ làm họ buồn khổ và chính con cũng cảm thấy tội lỗi.',
     correctStory:
@@ -239,6 +246,14 @@ final offlineSituationDetails = <SituationDetail>[
         'Nếu nhặt được chiếc ví hoặc đồ chơi của người khác đánh rơi, con sẽ làm gì?',
     riskAlert:
         'Bé dễ bị cám dỗ bởi suy nghĩ "Không ai nhìn thấy thì không sao".',
+    introMedia: 'assets/videos/wallet-intro.mp4',
+    wrongMedia: 'assets/videos/wallet-wrong.mp4',
+    correctMedia: 'assets/videos/wallet-correct.mp4',
+    questionVoice: 'assets/voices/wallet/question.mp3',
+    optionAVoice: 'assets/voices/wallet/a.mp3',
+    optionBVoice: 'assets/voices/wallet/b.mp3',
+    optionAImage: 'assets/images/flashCard/wallet/a.webp',
+    optionBImage: 'assets/images/flashCard/wallet/b.webp',
   ),
   _lesson(
     situationId: 301,

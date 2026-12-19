@@ -67,6 +67,8 @@ flutter:
     - assets/images/flashCard/Crossroad/
     - assets/images/flashCard/outlet/
     - assets/images/flashCard/hot-water/
+    - assets/images/flashCard/dare/
+    - assets/images/flashCard/wallet/
     - assets/images/flashCard/Safety_smallitems/
     - assets/images/flashCard/Safety_stranger/
     - assets/images/logo/
@@ -81,6 +83,8 @@ flutter:
     - assets/voices/Crossroad/
     - assets/voices/outlet/
     - assets/voices/hot-water/
+    - assets/voices/dare/
+    - assets/voices/wallet/
     - assets/voices/supermarket/
     - assets/voices/pond/
     - assets/voices/Safety_smallitems/

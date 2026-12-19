@@ -99,3 +99,5 @@ Intro, Story and Result respectively.
 | Level2/Lession2 | 302 | supermarket | intro |
 | Level2/Lession3 | 303 | pond | intro_vfx_v02 |
 | Level3/Lession1 | 201 | stranger | intro_mascot_v02 |
+| Level3/Lession2 | 202 | dare | intro |
+| Level3/Lession3 | 203 | wallet | intro |

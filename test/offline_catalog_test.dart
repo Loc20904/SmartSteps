@@ -5,7 +5,7 @@ import 'package:smartsteps/services/situation_service.dart';
 import 'package:smartsteps/data/lesson_mapper.dart';
 
 void main() {
-  test('Only the two pending lessons lack local video branches', () async {
+  test('Every lesson has all three local video branches', () async {
     final catalog = SituationService();
     final lessons = await catalog.getSituations();
     expect(lessons, hasLength(9));
@@ -13,12 +13,11 @@ void main() {
     for (final summary in lessons) {
       expect(summary.status, 'Published');
       final lesson = await catalog.getSituationDetail(summary.situationId);
-      final pending = const {202, 203}.contains(summary.situationId);
       expect(
         lesson.steps
             .where((step) => step.mediaUrl != null)
             .map((step) => step.stepType),
-        pending ? isEmpty : unorderedEquals(['Intro', 'Story', 'Result']),
+        unorderedEquals(['Intro', 'Story', 'Result']),
         reason: summary.title,
       );
       for (final step in lesson.steps) {
@@ -28,7 +27,7 @@ void main() {
         videos.add(path);
       }
     }
-    expect(videos, hasLength(21));
+    expect(videos, hasLength(27));
     for (final path in videos) {
       final file = File(path);
       expect(file.existsSync(), isTrue, reason: path);
@@ -43,6 +42,8 @@ void main() {
       102: 'outlet',
       103: 'hot-water',
       201: 'stranger',
+      202: 'dare',
+      203: 'wallet',
       301: 'crossroad',
       302: 'supermarket',
       303: 'pond',
@@ -70,7 +71,7 @@ void main() {
     'Every playable lesson has both images and all four audio tracks',
     () async {
       final catalog = SituationService();
-      for (final id in [101, 102, 103, 201, 301, 302, 303]) {
+      for (final id in [101, 102, 103, 201, 202, 203, 301, 302, 303]) {
         final detail = await catalog.getSituationDetail(id);
         final card = detail.flashcard!;
         final narration = lessonFromSituation(detail).openingNarration!;
